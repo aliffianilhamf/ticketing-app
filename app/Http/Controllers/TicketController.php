@@ -4,12 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Tiket;
+use App\Http\Requests\StoreTicketRequest;
+use App\Http\Requests\UpdateTicketRequest;
 use Illuminate\Http\Request;
 
 class TicketController extends Controller
 {
     /**
      * Menampilkan daftar tiket untuk event tertentu
+     * 
+     * @param Event $event
+     * @return \Illuminate\View\View
      */
     public function index(Event $event)
     {
@@ -20,41 +25,25 @@ class TicketController extends Controller
 
     /**
      * Menyimpan tiket baru ke dalam event
+     * 
+     * Menggunakan StoreTicketRequest untuk validasi.
      */
-    public function store(Request $request, Event $event)
+    public function store(StoreTicketRequest $request, Event $event)
     {
-        $request->validate([
-            'tipe' => 'required|string|max:255', // Misal: VIP, Regular, Presale
-            'harga' => 'required|numeric|min:0',
-            'stok' => 'required|integer|min:1',
-        ]);
-
         // Create tiket yang berelasi dengan event ini
-        $event->tikets()->create([
-            'tipe' => $request->tipe,
-            'harga' => $request->harga,
-            'stok' => $request->stok,
-        ]);
+        $event->tikets()->create($request->validated());
 
         return redirect()->back()->with('success', 'Tiket berhasil ditambahkan!');
     }
 
     /**
      * Update data tiket
+     * 
+     * Menggunakan UpdateTicketRequest untuk validasi.
      */
-    public function update(Request $request, Event $event, Tiket $ticket)
+    public function update(UpdateTicketRequest $request, Event $event, Tiket $ticket)
     {
-        $request->validate([
-            'tipe' => 'required|string|max:255',
-            'harga' => 'required|numeric|min:0',
-            'stok' => 'required|integer|min:0',
-        ]);
-
-        $ticket->update([
-            'tipe' => $request->tipe,
-            'harga' => $request->harga,
-            'stok' => $request->stok,
-        ]);
+        $ticket->update($request->validated());
 
         return redirect()->back()->with('success', 'Tiket berhasil diperbarui!');
     }

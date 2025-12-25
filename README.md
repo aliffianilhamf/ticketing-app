@@ -1,59 +1,216 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ticketing App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive event ticketing application built with Laravel.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-   **Event Management**: Create, update, and delete events.
+-   **Ticket Management**: Manage ticket types, pricing, and stock for each event.
+-   **Category Management**: Organize events into categories.
+-   **User Authentication**: Secure login and registration system.
+-   **Checkout System**: Purchase tickets for events.
+-   **Admin Dashboard**: Centralized control panel for administrators.
+-   **Responsive Design**: Optimized for both desktop and mobile devices.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   **Backend**: Laravel (PHP)
+-   **Frontend**: Blade Templates, Tailwind CSS
+-   **Database**: MySQL (or compatible)
 
-## Learning Laravel
+## Database Structure
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The application uses the following database models and relationships:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+-   **User**: Represents the application users (admins and regular users).
+    -   Has many `Event` (as creator).
+    -   Has many `Order`.
+-   **Kategori**: Represents event categories.
+    -   Has many `Event`.
+-   **Event**: Represents an event.
+    -   Belongs to `User` (creator).
+    -   Belongs to `Kategori`.
+    -   Has many `Tiket`.
+    -   Has many `Order`.
+-   **Tiket**: Represents a ticket type for an event.
+    -   Belongs to `Event`.
+    -   Has many `DetailOrder`.
+    -   Belongs to many `Order` (through `detail_orders`).
+-   **Order**: Represents a user's order.
+    -   Belongs to `User`.
+    -   Belongs to `Event`.
+    -   Has many `DetailOrder`.
+    -   Belongs to many `Tiket` (through `detail_orders`).
+-   **DetailOrder**: Pivot table for `Order` and `Tiket`.
+    -   Belongs to `Order`.
+    -   Belongs to `Tiket`.
 
-## Laravel Sponsors
+## Setup Instructions
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1.  **Clone the repository:**
 
-### Premium Partners
+    ```bash
+    git clone <repository-url>
+    cd ticketing-app
+    ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2.  **Install dependencies:**
 
-## Contributing
+    ```bash
+    composer install
+    npm install
+    ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3.  **Environment Configuration:**
 
-## Code of Conduct
+    -   Copy `.env.example` to `.env`:
+        ```bash
+        cp .env.example .env
+        ```
+    -   Update database credentials in `.env`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4.  **Generate Application Key:**
 
-## Security Vulnerabilities
+    ```bash
+    php artisan key:generate
+    ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5.  **Run Migrations:**
+
+    ```bash
+    php artisan migrate
+    ```
+
+6.  **Build Frontend Assets:**
+
+    ```bash
+    npm run build
+    ```
+
+7.  **Serve the Application:**
+    ```bash
+    php artisan serve
+    ```
+
+## Design & UI
+
+The application uses a consistent design language with a primary blue color scheme defined in the Tailwind configuration. Dark mode is disabled to ensure a uniform look across all views.
+
+## Development Guide (From Scratch)
+
+If you want to build this application from scratch, follow these steps:
+
+### 1. Project Setup
+
+Create a new Laravel project and set up the database.
+
+```bash
+composer create-project laravel/laravel ticketing-app
+cd ticketing-app
+# Configure .env for database connection
+php artisan migrate
+```
+
+### 2. Create Models and Migrations
+
+Define the data structure by creating models and migrations.
+
+**a. Category Model**
+Used to group events.
+
+```bash
+php artisan make:model Kategori -m
+```
+
+-   **Migration**: Add `nama` column.
+-   **Model**: Set `$fillable = ['nama']` and define `hasMany` relationship to `Event`.
+
+**b. Event Model**
+The main entity of the application.
+
+```bash
+php artisan make:model Event -m
+```
+
+-   **Migration**: Add `user_id`, `kategori_id`, `judul`, `deskripsi`, `tanggal_waktu`, `lokasi`, `gambar`.
+-   **Model**: Set `$fillable`, define `belongsTo` relationships to `User` and `Kategori`, and `hasMany` to `Tiket` and `Order`.
+
+**c. Ticket Model**
+Represents ticket types (e.g., VIP, Regular).
+
+```bash
+php artisan make:model Tiket -m
+```
+
+-   **Migration**: Add `event_id`, `tipe`, `harga`, `stok`.
+-   **Model**: Set `$fillable` and define `belongsTo` relationship to `Event`.
+
+**d. Order and DetailOrder Models**
+Handle transactions.
+
+```bash
+php artisan make:model Order -m
+php artisan make:model DetailOrder -m
+```
+
+-   **Order Migration**: `user_id`, `event_id`, `total_harga`, `order_date`.
+-   **DetailOrder Migration**: `order_id`, `tiket_id`, `jumlah`, `subtotal_harga`.
+-   **Relationships**: Define relationships between Order, User, Event, DetailOrder, and Ticket.
+
+### 3. Create Controllers and Routing
+
+Implement the application logic.
+
+**a. Admin Dashboard**
+
+```bash
+php artisan make:controller CategoryController --resource
+php artisan make:controller EventController --resource
+php artisan make:controller TicketController --resource
+```
+
+-   **Routes**: Create a route group with `auth` middleware.
+-   **Controllers**: Implement CRUD methods (`index`, `create`, `store`, `edit`, `update`, `destroy`) using Form Requests for validation.
+
+**b. Public Frontend**
+
+```bash
+php artisan make:controller HomeController
+```
+
+-   **HomeController**: Implement `index` (list events) and `show` (event detail).
+
+**c. Transactions**
+
+```bash
+php artisan make:controller OrderController
+```
+
+-   **OrderController**: Handle ticket purchases (`store`) and order history.
+
+### 4. Create Views (Blade Templates)
+
+Build the UI using Blade and Tailwind CSS.
+
+-   **Layouts**: `layouts/app.blade.php` (public) and `layouts/admin.blade.php` (dashboard).
+-   **Components**: Navbar, Sidebar, Event Card, Table.
+-   **Pages**: Home, Event Detail, Admin Management pages.
+
+### 5. Authentication
+
+Install Laravel Breeze or Jetstream.
+
+```bash
+composer require laravel/breeze --dev
+php artisan breeze:install
+```
+
+### 6. Testing & Refinement
+
+-   Test the flow: Register -> Login -> View Event -> Buy Ticket.
+-   Ensure validations work (e.g., stock reduction).
+-   Refine UI/UX.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Http\Requests\CheckoutRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -10,6 +11,9 @@ class OrderController extends Controller
 {
     /**
      * Menampilkan daftar semua transaksi (Admin)
+     * 
+     * Mengambil semua data order beserta user dan event terkait.
+     * Diurutkan dari yang terbaru.
      */
     public function index()
     {
@@ -20,6 +24,8 @@ class OrderController extends Controller
 
     /**
      * Menampilkan detail transaksi
+     * 
+     * Menampilkan detail lengkap dari sebuah order, termasuk user, event, dan detail tiket.
      */
     public function show(Order $order)
     {
@@ -30,14 +36,17 @@ class OrderController extends Controller
 
     /**
      * Memproses checkout tiket (User)
+     * 
+     * Menangani proses pembelian tiket:
+     * 1. Validasi input menggunakan CheckoutRequest.
+     * 2. Filter tiket yang dipilih (jumlah > 0).
+     * 3. Validasi stok tiket.
+     * 4. Hitung total harga.
+     * 5. Buat record Order dan DetailOrder.
+     * 6. Kurangi stok tiket.
      */
-    public function checkout(Request $request)
+    public function checkout(CheckoutRequest $request)
     {
-        $request->validate([
-            'tickets' => 'required|array',
-            'tickets.*' => 'integer|min:0',
-        ]);
-
         // Filter tiket yang jumlahnya > 0
         $ticketsToBuy = array_filter($request->tickets, function ($qty) {
             return $qty > 0;
@@ -91,6 +100,8 @@ class OrderController extends Controller
 
     /**
      * Menampilkan riwayat pemesanan user yang sedang login
+     * 
+     * Mengambil data order milik user yang sedang login.
      */
     public function myOrders()
     {
@@ -99,6 +110,6 @@ class OrderController extends Controller
             ->latest()
             ->get();
 
-        return view('pages.orders.index', compact('orders'));
+        return view('pages.user.orders.index', compact('orders'));
     }
 }

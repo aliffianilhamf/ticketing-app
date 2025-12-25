@@ -15,6 +15,13 @@ export default {
                 sans: ["Figtree", ...defaultTheme.fontFamily.sans],
             },
             colors: {
+                // Brand Colors - Consistent Blue Theme
+                brand: {
+                    DEFAULT: "#1e3a8a", // Primary Blue
+                    light: "#3b82f6", // Lighter Blue for accents
+                    dark: "#1e3a8a", // Darker Blue for hover/active
+                },
+                // Legacy colors (kept for compatibility, but mapped to brand)
                 "primary-blue": "#1e3a8a",
                 "secondary-white": "#EDEDED",
                 "button-primary-blue": "#1e3a8a",
@@ -24,6 +31,6 @@ export default {
             },
         },
     },
-
+    darkMode: "false", // Disable dark mode explicitly
     plugins: [forms],
 };

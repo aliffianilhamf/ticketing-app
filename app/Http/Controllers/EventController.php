@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Kategori;
+use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\UpdateEventRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -12,6 +14,9 @@ class EventController extends Controller
 {
     /**
      * Menampilkan semua event (Admin Dashboard / List Event)
+     * 
+     * Mengambil semua data event beserta kategorinya, diurutkan dari yang terbaru.
+     * Menggunakan eager loading 'kategori' untuk efisiensi query.
      */
     public function index()
     {
@@ -21,6 +26,8 @@ class EventController extends Controller
 
     /**
      * Menampilkan form tambah event
+     * 
+     * Mengambil semua kategori untuk ditampilkan di dropdown form.
      */
     public function create()
     {
@@ -30,18 +37,12 @@ class EventController extends Controller
 
     /**
      * Menyimpan event baru ke database
+     * 
+     * Menggunakan StoreEventRequest untuk validasi input.
+     * Menangani upload gambar dan penyimpanan data event.
      */
-    public function store(Request $request)
+    public function store(StoreEventRequest $request)
     {
-        $request->validate([
-            'nama' => 'required|string|max:255',
-            'kategori_id' => 'required|exists:kategoris,id',
-            'deskripsi' => 'required|string',
-            'tanggal' => 'required|date',
-            'lokasi' => 'required|string|max:255',
-            'gambar' => 'required|image|mimes:jpeg,png,jpg|max:2048',
-        ]);
-
         // Upload Gambar
         $gambarPath = $request->file('gambar')->store('events', 'public');
 
@@ -60,16 +61,21 @@ class EventController extends Controller
 
     /**
      * Menampilkan detail event (Public)
+     * 
+     * Menampilkan halaman detail event untuk publik.
+     * Menggunakan eager loading 'kategori' dan 'tikets' untuk efisiensi.
      */
     public function show(Event $event)
     {
         // Load relasi kategori dan tiket
         $event->load(['kategori', 'tikets']);
-        return view('pages.events.show', compact('event'));
+        return view('pages.public.events.show', compact('event'));
     }
 
     /**
      * Menampilkan form edit event
+     * 
+     * Menampilkan form untuk mengedit event yang sudah ada.
      */
     public function edit(Event $event)
     {
@@ -79,18 +85,12 @@ class EventController extends Controller
 
     /**
      * Update event yang sudah ada
+     * 
+     * Menggunakan UpdateEventRequest untuk validasi input.
+     * Menangani update data event dan penggantian gambar jika ada.
      */
-    public function update(Request $request, Event $event)
+    public function update(UpdateEventRequest $request, Event $event)
     {
-        $request->validate([
-            'nama' => 'required|string|max:255',
-            'kategori_id' => 'required|exists:kategoris,id',
-            'deskripsi' => 'required|string',
-            'tanggal' => 'required|date',
-            'lokasi' => 'required|string|max:255',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg|max:2048', // Nullable karena gambar boleh tidak diganti
-        ]);
-
         $data = [
             'judul' => $request->nama, // Mapping input 'nama' ke kolom 'judul'
             'kategori_id' => $request->kategori_id,
@@ -116,6 +116,8 @@ class EventController extends Controller
 
     /**
      * Menghapus event
+     * 
+     * Menghapus data event dari database dan file gambar terkait dari storage.
      */
     public function destroy(Event $event)
     {

@@ -59,9 +59,9 @@
                     @csrf
                     <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                         <div class="col-span-2">
-                            <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Nama
+                            <label for="nama" class="block mb-2.5 text-sm font-medium text-heading">Nama
                                 Kategori</label>
-                            <input type="text" name="name" id="name"
+                            <input type="text" name="nama" id="nama"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-md focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                                 placeholder="Nama Kategori" required="">
                         </div>
