@@ -31,6 +31,6 @@ export default {
             },
         },
     },
-    darkMode: "false", // Disable dark mode explicitly
+    darkMode: "false",
     plugins: [forms],
 };

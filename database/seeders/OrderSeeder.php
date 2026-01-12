@@ -45,7 +45,6 @@ class OrderSeeder extends Seeder
         foreach ($orders as $order) {
             Order::create($order);
         }
-        // Assuming you have an OrderDetail model
         foreach ($order_details as $detail) {
             DetailOrder::create($detail);
         }

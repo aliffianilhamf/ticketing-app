@@ -8,19 +8,14 @@ use App\Models\Event;
 
 class HomeController extends Controller
 {
-    /**
-     * Show the application dashboard.
-     *
-     * @param Request $request
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
+
     public function index(Request $request)
     {
         $categories = Kategori::all();
 
         $eventsQuery = Event::with('kategori');
 
-        // Filter berdasarkan ID kategori (sesuai dengan view home.blade.php)
+        // Filter berdasarkan ID kategori 
         if ($request->has('kategori')) {
             $kategoriId = $request->input('kategori');
             $eventsQuery->where('kategori_id', $kategoriId);

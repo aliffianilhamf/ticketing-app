@@ -1,3 +1,29 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* @layer components {
+    .drawer-toggle:checked ~ .drawer-side .is-drawer-open\:w-80 {
+        @apply w-80;
+    }
+    .drawer-toggle:not(:checked) ~ .drawer-side .is-drawer-close\:w-14 {
+        @apply w-14;
+    }
+    .drawer-toggle:not(:checked) ~ .drawer-side .is-drawer-close\:hidden {
+        @apply hidden;
+    }
+    .drawer-toggle:not(:checked)
+        ~ .drawer-side
+        .is-drawer-close\:overflow-visible {
+        @apply overflow-visible;
+    }
+
+    .drawer-toggle:not(:checked) ~ .drawer-side .is-drawer-close\:tooltip {
+        @apply tooltip;
+    }
+    .drawer-toggle:not(:checked)
+        ~ .drawer-side
+        .is-drawer-close\:tooltip-right {
+        @apply tooltip-right;
+    }
+} */

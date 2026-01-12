@@ -34,7 +34,7 @@
                         </button>
 
                         {{-- Tombol Hapus (Form Delete) --}}
-                        <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST"
+                        <form action="{{ route('admin.kategoris.destroy', $category->id) }}" method="POST"
                             onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
                             @csrf
                             @method('DELETE')
@@ -65,7 +65,7 @@
                                         <span class="sr-only">Close modal</span>
                                     </button>
                                 </div>
-                                <form action="{{ route('admin.categories.update', $category->id) }}" method="POST"
+                                <form action="{{ route('admin.kategoris.update', $category->id) }}" method="POST"
                                     class="p-4 md:p-5">
                                     @csrf
                                     @method('PUT')

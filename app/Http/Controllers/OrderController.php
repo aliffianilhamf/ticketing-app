@@ -9,12 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
-    /**
-     * Menampilkan daftar semua transaksi (Admin)
-     * 
-     * Mengambil semua data order beserta user dan event terkait.
-     * Diurutkan dari yang terbaru.
-     */
     public function index()
     {
         // Mengambil semua order dengan relasi user dan event, diurutkan dari yang terbaru
@@ -22,15 +16,11 @@ class OrderController extends Controller
         return view('pages.admin.orders.index', compact('orders'));
     }
 
-    /**
-     * Menampilkan detail transaksi
-     * 
-     * Menampilkan detail lengkap dari sebuah order, termasuk user, event, dan detail tiket.
-     */
+
     public function show(Order $order)
     {
         // Memuat relasi detail order dan tiket untuk ditampilkan di detail
-        $order->load(['user', 'event', 'detailOrders.tiket']);
+        $order->load(['user', 'event', 'orderDetails.tiket']);
         return view('pages.admin.orders.show', compact('order'));
     }
 
@@ -89,7 +79,7 @@ class OrderController extends Controller
 
         // Buat Detail Order dan Kurangi Stok
         foreach ($detailOrders as $detail) {
-            $order->detailOrders()->create($detail);
+            $order->orderDetails()->create($detail);
 
             // Kurangi stok tiket
             \App\Models\Tiket::where('id', $detail['tiket_id'])->decrement('stok', $detail['jumlah']);
@@ -105,7 +95,7 @@ class OrderController extends Controller
      */
     public function myOrders()
     {
-        $orders = Order::with(['event', 'detailOrders.tiket'])
+        $orders = Order::with(['event', 'orderDetails.tiket'])
             ->where('user_id', Auth::id())
             ->latest()
             ->get();

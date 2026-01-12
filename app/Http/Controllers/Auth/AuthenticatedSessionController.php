@@ -11,26 +11,23 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /**
-     * Display the login view.
-     */
     public function create(): View
     {
         return view('auth.login');
     }
 
-    /**
-     * Handle an incoming authentication request.
-     */
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
         $request->session()->regenerate();
 
-        // Redirect semua user (termasuk admin) ke halaman Home
-        // Admin bisa mengakses dashboard melalui menu dropdown di navbar
-        return redirect()->intended(route('home', absolute: false));
+        $user = Auth::user();
+        if ($user->role === 'admin') {
+            return redirect()->intended('/admin');
+        } else {
+            return redirect()->intended('/');
+        }
     }
 
     /**

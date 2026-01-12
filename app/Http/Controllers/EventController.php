@@ -12,46 +12,31 @@ use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
-    /**
-     * Menampilkan semua event (Admin Dashboard / List Event)
-     * 
-     * Mengambil semua data event beserta kategorinya, diurutkan dari yang terbaru.
-     * Menggunakan eager loading 'kategori' untuk efisiensi query.
-     */
+
     public function index()
     {
         $events = Event::with('kategori')->latest()->get();
         return view('pages.admin.events.index', compact('events'));
     }
 
-    /**
-     * Menampilkan form tambah event
-     * 
-     * Mengambil semua kategori untuk ditampilkan di dropdown form.
-     */
+
     public function create()
     {
         $categories = Kategori::all();
         return view('pages.admin.events.create', compact('categories'));
     }
 
-    /**
-     * Menyimpan event baru ke database
-     * 
-     * Menggunakan StoreEventRequest untuk validasi input.
-     * Menangani upload gambar dan penyimpanan data event.
-     */
-    public function store(StoreEventRequest $request)
+    function store(StoreEventRequest $request)
     {
         // Upload Gambar
         $gambarPath = $request->file('gambar')->store('events', 'public');
 
         Event::create([
-            'user_id' => Auth::id(), // Mengambil ID user yang sedang login
+            'user_id' => Auth::id(),
             'kategori_id' => $request->kategori_id,
-            'judul' => $request->nama, // Ubah 'nama' jadi 'judul' (input form tetap 'nama', tapi masuk ke kolom 'judul')
+            'judul' => $request->nama,
             'deskripsi' => $request->deskripsi,
-            'tanggal_waktu' => $request->tanggal, // Ubah 'tanggal' jadi 'tanggal_waktu' (input form tetap 'tanggal')
+            'tanggal_waktu' => $request->tanggal,
             'lokasi' => $request->lokasi,
             'gambar' => $gambarPath,
         ]);
@@ -59,43 +44,31 @@ class EventController extends Controller
         return redirect()->route('admin.events.index')->with('success', 'Event berhasil dibuat!');
     }
 
-    /**
-     * Menampilkan detail event (Public)
-     * 
-     * Menampilkan halaman detail event untuk publik.
-     * Menggunakan eager loading 'kategori' dan 'tikets' untuk efisiensi.
-     */
+
     public function show(Event $event)
     {
         // Load relasi kategori dan tiket
         $event->load(['kategori', 'tikets']);
+        // Cek apakah request datang dari prefix admin
+        if (request()->routeIs('admin.events.show')) {
+            return view('pages.admin.events.show', compact('event'));
+        }
         return view('pages.public.events.show', compact('event'));
     }
 
-    /**
-     * Menampilkan form edit event
-     * 
-     * Menampilkan form untuk mengedit event yang sudah ada.
-     */
     public function edit(Event $event)
     {
         $categories = Kategori::all();
         return view('pages.admin.events.edit', compact('event', 'categories'));
     }
 
-    /**
-     * Update event yang sudah ada
-     * 
-     * Menggunakan UpdateEventRequest untuk validasi input.
-     * Menangani update data event dan penggantian gambar jika ada.
-     */
     public function update(UpdateEventRequest $request, Event $event)
     {
         $data = [
-            'judul' => $request->nama, // Mapping input 'nama' ke kolom 'judul'
+            'judul' => $request->nama,
             'kategori_id' => $request->kategori_id,
             'deskripsi' => $request->deskripsi,
-            'tanggal_waktu' => $request->tanggal, // Mapping input 'tanggal' ke kolom 'tanggal_waktu'
+            'tanggal_waktu' => $request->tanggal,
             'lokasi' => $request->lokasi,
         ];
 
@@ -114,11 +87,7 @@ class EventController extends Controller
         return redirect()->route('admin.events.index')->with('success', 'Event berhasil diperbarui!');
     }
 
-    /**
-     * Menghapus event
-     * 
-     * Menghapus data event dari database dan file gambar terkait dari storage.
-     */
+
     public function destroy(Event $event)
     {
         // Hapus gambar dari storage

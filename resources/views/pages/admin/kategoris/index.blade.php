@@ -1,22 +1,45 @@
-@extends('layouts.admin')
-@section('content')
-    <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button"
-        class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
-        <span class="sr-only">Open sidebar</span>
-        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
-            viewBox="0 0 24 24">
-            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10" />
-        </svg>
-    </button>
-
-    <x-sidebar></x-sidebar>
+<x-layouts.admin title="Manajemen Kategori">
+    {{-- Notification Toast --}}
+    @if (session('success'))
+        <div id="toast-success"
+            class="fixed bottom-5 right-5 z-50 flex items-center w-full max-w-xs p-4 mb-4 text-gray-500 bg-white rounded-lg shadow dark:text-gray-400 dark:bg-gray-800 transition-opacity duration-300"
+            role="alert">
+            <div
+                class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-green-500 bg-green-100 rounded-lg dark:bg-green-800 dark:text-green-200">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                    viewBox="0 0 20 20">
+                    <path
+                        d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z" />
+                </svg>
+                <span class="sr-only">Check icon</span>
+            </div>
+            <div class="ml-3 text-sm font-normal">{{ session('success') }}</div>
+            <button type="button"
+                class="ml-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700"
+                data-dismiss-target="#toast-success" aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 14 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                </svg>
+            </button>
+        </div>
+        <script>
+            setTimeout(() => {
+                const toast = document.getElementById('toast-success');
+                if (toast) {
+                    toast.style.display = 'none'; // Or remove()
+                }
+            }, 3000)
+        </script>
+    @endif
 
     {{-- konten --}}
-    <div class="p-4 sm:ml-64 min-h-screen flex flex-col">
-
+    <div class="p-4">
         <div class="flex-grow">
             <div class="p-4 mt-10 flex justify-between">
-                <h1 class="text-2xl font-semibold text-heading mb-4">Admin Dashboard</h1>
+                <h1 class="text-2xl font-semibold text-heading mb-4 text-gray-900 dark:text-white">Admin Dashboard</h1>
                 <!-- Modal toggle -->
                 <button data-modal-target="crud-modal" data-modal-toggle="crud-modal"
                     class="text-white bg-button-primary-blue hover:bg-button-primary-blue-hover box-border border border-transparent focus:ring-4  shadow-xs font-medium leading-5 rounded-md text-sm px-4 py-2.5 focus:outline-none"
@@ -29,7 +52,7 @@
                 <x-table :categories="$categories"></x-table>
             </div>
         </div>
-        <x-admin-footer class="mt-auto"></x-admin-footer>
+
     </div>
 
     <!-- Main modal -->
@@ -55,7 +78,7 @@
                     </button>
                 </div>
                 <!-- Modal body -->
-                <form action="{{ route('admin.categories.store') }}" method="POST">
+                <form action="{{ route('admin.kategoris.store') }}" method="POST">
                     @csrf
                     <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                         <div class="col-span-2">
@@ -71,8 +94,8 @@
                             class="inline-flex items-center  text-white bg-button-primary-blue hover:bg-button-primary-blue-hover box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-md text-sm px-4 py-2.5 focus:outline-none">
                             <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                 width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 12h14m-7 7V5" />
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="M5 12h14m-7 7V5" />
                             </svg>
                             Tambahkan Kategori
                         </button>
@@ -83,4 +106,4 @@
             </div>
         </div>
     </div>
-@endsection
+</x-layouts.admin>

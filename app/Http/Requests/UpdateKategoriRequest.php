@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateCategoryRequest extends FormRequest
+class UpdateKategoriRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,9 +21,12 @@ class UpdateCategoryRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Ambil ID kategori dari route parameter 'kategori'
+        // Karena route model binding, $this->route('kategori') akan mengembalikan object model Kategori
+        $kategoriId = $this->route('kategori')->id;
+
         return [
-            'nama' => 'required|string|max:255',
-            'deskripsi' => 'nullable|string',
+            'nama' => 'required|string|max:255|unique:kategoris,nama,' . $kategoriId,
         ];
     }
 }

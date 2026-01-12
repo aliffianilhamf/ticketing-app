@@ -14,16 +14,14 @@ return new class extends Migration
         Schema::create('tikets', function (Blueprint $table) {
             $table->id();
             $table->foreignId('event_id')->constrained()->onDelete('cascade');
-            $table->string("tipe"); // Ubah dari enum ke string agar fleksibel
+            $table->enum("tipe", ["reguler", "premium"]);
             $table->decimal("harga", 10, 2);
             $table->integer("stok");
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+
     public function down(): void
     {
         Schema::dropIfExists('tikets');

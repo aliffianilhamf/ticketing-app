@@ -29,8 +29,8 @@ class Order extends Model
         return $this->belongsTo(Event::class);
     }
 
-    public function detailOrders()
+    public function orderDetails()
     {
-        return $this->hasMany(DetailOrder::class);
+        return $this->hasMany(DetailOrder::class, 'order_id'); // Explicitly define foreign key if needed, though Laravel convention suggests it should work. Just strictly matching the relationship user is asking for.
     }
 }
