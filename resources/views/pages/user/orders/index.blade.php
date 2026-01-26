@@ -46,7 +46,7 @@
                                 </p>
 
                                 <div class="space-y-2">
-                                    @foreach ($order->detailOrders as $detail)
+                                    @foreach ($order->orderDetails as $detail)
                                         <div class="flex justify-between text-sm">
                                             <span class="text-gray-600">
                                                 {{ $detail->jumlah }}x {{ $detail->tiket->tipe ?? 'Tiket Dihapus' }}

@@ -47,6 +47,7 @@
                         <img src="{{ asset('assets/images/logo_bengkod.svg') }}" class="mr-3 h-8" alt="Logo" />
                     </a>
                 </div>
+
             </div>
         </nav>
 

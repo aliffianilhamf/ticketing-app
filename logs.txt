@@ -1,0 +1,11 @@
+Fixing file permissions with UID=1000 and GID=1000...
+Clearing configurations...
+
+   INFO  Configuration cache cleared successfully.  
+
+
+   INFO  Route cache cleared successfully.  
+
+
+   INFO  Compiled views cleared successfully.  
+

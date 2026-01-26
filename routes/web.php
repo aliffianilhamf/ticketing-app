@@ -9,51 +9,53 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
+/*
+| Public Routes 
+*/
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+
+/*
+| Authenticated Routes 
+*/
 
 Route::middleware('auth')->group(function () {
+
+    // --- User Features (Checkout & History) ---
+    Route::post('/checkout', [OrderController::class, 'checkout'])->name('checkout');
+    Route::get('/my-orders', [OrderController::class, 'myOrders'])->name('my-orders.index');
+
+    // --- Profile Management ---
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-
-    // Admin Routes
+    /*
+    | Admin Routes (Harus Login & Role Admin)
+    */
     Route::middleware('is_admin')->prefix('admin')->name('admin.')->group(function () {
+
+        // Dashboard
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-        // Route Category -> Kategori
-        // URL jadi: /admin/kategoris
-        // Route Name: admin.kategoris.index
+        // Master Data
         Route::resource('kategoris', KategoriController::class);
-
-        // Route Event 
         Route::resource('events', EventController::class);
 
-        // Route Tiket 
-        // URL jadi: /admin/events/{event}/tikets
-        // Route Name: admin.events.tikets...  (nested)
-        // Shallow jadi: ticket.edit dll... wait resource name
+        // Nested Resource: Event -> Tiket
+        // URL: /admin/events/{event}/tikets/create, dll.
+        // Route Name: admin.events.tikets.create
+        // Shallow: URL edit jadi /admin/tikets/{tiket}/edit
         Route::resource('events.tikets', TiketController::class)->shallow();
 
-        // Route Orders
+        // Transaction History (Admin View)
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     });
 });
 
-// Event
-Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
 
-// Checkout Route (Hanya untuk user yang login)
-Route::middleware('auth')->group(function () {
-    Route::post('/checkout', [OrderController::class, 'checkout'])->name('checkout');
-
-    // Riwayat Pemesanan User
-    Route::get('/my-orders', [OrderController::class, 'myOrders'])->name('my-orders.index');
-});
 
 require __DIR__ . '/auth.php';
