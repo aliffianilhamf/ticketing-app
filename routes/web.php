@@ -7,6 +7,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\TipeController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -43,6 +44,7 @@ Route::middleware('auth')->group(function () {
         // Master Data
         Route::resource('kategoris', KategoriController::class);
         Route::resource('events', EventController::class);
+        Route::resource('tipes', TipeController::class);
 
         // Nested Resource: Event -> Tiket
         // URL: /admin/events/{event}/tikets/create, dll.

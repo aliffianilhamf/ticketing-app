@@ -58,7 +58,7 @@
                                     class="border rounded-lg p-4 hover:border-blue-500 transition-colors cursor-pointer relative">
                                     <div class="flex justify-between items-start mb-2">
                                         <div>
-                                            <h4 class="font-semibold text-gray-900">{{ $tiket->tipe }}</h4>
+                                            <h4 class="font-semibold text-gray-900">{{ $tiket->tipe->nama }}</h4>
                                             <p class="text-sm text-gray-500">Sisa stok: {{ $tiket->stok }}</p>
                                         </div>
                                         <span class="font-bold text-blue-600">

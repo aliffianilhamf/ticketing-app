@@ -55,7 +55,7 @@
                                             <td class="px-4 py-2 font-medium text-heading dark:text-white">
                                                 {{ $detail->tiket->event->judul }}
                                             </td>
-                                            <td class="px-4 py-2">{{ $detail->tiket->tipe }}</td>
+                                            <td class="px-4 py-2">{{ $detail->tiket->tipe->nama }}</td>
                                             <td class="px-4 py-2 text-right">{{ $detail->jumlah }}</td>
                                             <td class="px-4 py-2 text-right">Rp
                                                 {{ number_format($detail->harga_satuan, 0, ',', '.') }}</td>

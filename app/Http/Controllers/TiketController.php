@@ -6,6 +6,7 @@ use App\Http\Requests\StoreTiketRequest;
 use App\Http\Requests\UpdateTiketRequest;
 use App\Models\Tiket;
 use App\Models\Event;
+use App\Models\Tipe;
 use Illuminate\Http\Request;
 
 class TiketController extends Controller
@@ -15,7 +16,8 @@ class TiketController extends Controller
     {
         // Ambil tiket berdasarkan event
         $tickets = $event->tikets()->latest()->get();
-        return view('pages.admin.tikets.index', compact('event', 'tickets'));
+        $tipes = Tipe::all();
+        return view('pages.admin.tikets.index', compact('event', 'tickets', 'tipes'));
     }
 
 

@@ -8,7 +8,7 @@ class Tiket extends Model
 {
     protected $fillable = [
         'event_id',
-        'tipe',
+        'tipe_id',
         'harga',
         'stok',
     ];
@@ -24,5 +24,9 @@ class Tiket extends Model
     public function orders()
     {
         return $this->belongsToMany(Order::class, 'detail_orders')->withPivot('jumlah', 'subtotal_harga');
+    }
+    
+    public function tipe(){
+        return $this->belongsTo(Tipe::class);
     }
 }

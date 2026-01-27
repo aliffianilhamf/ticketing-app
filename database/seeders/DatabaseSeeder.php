@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             UserSeeder::class,
             EventSeeder::class,
+            TipeSeeder::class,
             TicketSeeder::class,
             OrderSeeder::class,
         ]);

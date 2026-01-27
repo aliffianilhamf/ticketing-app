@@ -22,7 +22,8 @@ class StoreTiketRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'tipe' => 'required|string|max:255',
+            // 'tipe' => 'required|string|max:255',
+            'tipe_id' => 'required|exists:tipes,id',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
         ];

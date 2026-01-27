@@ -49,7 +49,8 @@
                                     @foreach ($order->orderDetails as $detail)
                                         <div class="flex justify-between text-sm">
                                             <span class="text-gray-600">
-                                                {{ $detail->jumlah }}x {{ $detail->tiket->tipe ?? 'Tiket Dihapus' }}
+                                                {{ $detail->jumlah }}x
+                                                {{ $detail->tiket->tipe->nama ?? 'Tiket Dihapus' }}
                                             </span>
                                             <span class="font-medium text-gray-900">
                                                 Rp {{ number_format($detail->subtotal_harga, 0, ',', '.') }}

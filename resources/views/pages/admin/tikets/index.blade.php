@@ -119,7 +119,8 @@
                                 <tr
                                     class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-600">
                                     <td class="px-6 py-4">{{ $index + 1 }}</td>
-                                    <td class="px-6 py-4 font-medium text-heading dark:text-white">{{ $ticket->tipe }}
+                                    <td class="px-6 py-4 font-medium text-heading dark:text-white">
+                                        {{ $ticket->tipe->nama }}
                                     </td>
                                     <td class="px-6 py-4">Rp {{ number_format($ticket->harga, 0, ',', '.') }}</td>
                                     <td class="px-6 py-4">{{ $ticket->stok }}</td>
@@ -176,18 +177,18 @@
                                                         @method('PUT')
                                                         <div class="grid gap-4 mb-4 grid-cols-2">
                                                             <div class="col-span-2">
-                                                                <label for="tipe"
+                                                                <label for="tipe_id"
                                                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tipe
                                                                     Tiket</label>
-                                                                <select name="tipe" id="tipe"
+                                                                <select name="tipe_id" id="tipe_id"
                                                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                                     required>
-                                                                    <option value="reguler"
-                                                                        {{ $ticket->tipe == 'reguler' ? 'selected' : '' }}>
-                                                                        Reguler</option>
-                                                                    <option value="premium"
-                                                                        {{ $ticket->tipe == 'premium' ? 'selected' : '' }}>
-                                                                        Premium</option>
+                                                                    @foreach ($tipes as $tipeOption)
+                                                                        <option value="{{ $tipeOption->id }}"
+                                                                            {{ $ticket->tipe_id == $tipeOption->id ? 'selected' : '' }}>
+                                                                            {{ $tipeOption->nama }}
+                                                                        </option>
+                                                                    @endforeach
                                                                 </select>
                                                             </div>
                                                             <div class="col-span-2 sm:col-span-1">
@@ -256,14 +257,15 @@
                     @csrf
                     <div class="grid gap-4 mb-4 grid-cols-2">
                         <div class="col-span-2">
-                            <label for="tipe"
+                            <label for="tipe_id"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tipe Tiket</label>
-                            <select name="tipe" id="tipe"
+                            <select name="tipe_id" id="tipe_id"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 required>
                                 <option value="" disabled selected>Pilih Tipe Tiket</option>
-                                <option value="reguler">Reguler</option>
-                                <option value="premium">Premium</option>
+                                @foreach ($tipes as $tipeOption)
+                                    <option value="{{ $tipeOption->id }}">{{ $tipeOption->nama }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="col-span-2 sm:col-span-1">
